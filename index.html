@@ -33,10 +33,10 @@ nav ul a:hover{color:var(--text)}
 .tag{color:var(--glow);font-size:14px;margin-bottom:18px}
 .tag b{animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-h1{font-size:clamp(58px,11vw,145px)}
+h1{font-size:clamp(48px,9vw,120px)}
 h1 span{display:block;-webkit-text-stroke:2px var(--text);color:transparent}
-.sub{margin-top:18px;letter-spacing:.35em;font-size:clamp(13px,2vw,18px);font-weight:600;text-transform:uppercase}
-.lead{margin-top:22px;max-width:540px;color:var(--mute)}
+.sub{margin-top:18px;letter-spacing:.5em;font-size:clamp(13px,2vw,19px);font-weight:600;text-transform:uppercase}
+.lead{margin-top:22px;max-width:520px;color:var(--mute)}
 .btns{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
 .btn{padding:13px 28px;border:1.5px solid var(--red);border-radius:999px;font-weight:600;transition:.25s}
 .btn.fill{background:var(--red)}
@@ -61,7 +61,8 @@ h2{font-size:clamp(44px,7vw,84px);margin-bottom:12px}
 .bar{margin:16px 0}
 .bar div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
 .bar i{display:block;height:6px;background:#1c1014;border-radius:9px;overflow:hidden}
-.bar i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--deep),var(--glow));border-radius:9px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.bar i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--glow));border-radius:9px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.in .bar i::after{width:var(--w)}
 .tl{border-left:2px solid var(--line);margin-top:40px;padding-left:30px}
 .tl div{position:relative;margin-bottom:34px}
 .tl div::before{content:"";position:absolute;left:-39px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
@@ -73,9 +74,15 @@ input:focus,textarea:focus{border-color:var(--red);outline:none}
 .links{display:flex;gap:22px;margin-top:30px;flex-wrap:wrap;color:var(--mute)}
 .links a:hover{color:var(--glow)}
 footer{text-align:center;padding:36px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}
+.rv.in{opacity:1;transform:none}
 @keyframes pop{from{opacity:0;transform:scale(.82) translateY(34px)}}
+.rv:not(.in) .pop{opacity:0}
+.rv.in .pop{animation:pop .75s cubic-bezier(.34,1.56,.64,1) backwards}
 .hero-in>*{animation:pop .9s cubic-bezier(.34,1.56,.64,1) backwards}
 .hero-in>:nth-child(2){animation-delay:.15s}.hero-in>:nth-child(3){animation-delay:.3s}.hero-in>:nth-child(4){animation-delay:.45s}.hero-in>:nth-child(5){animation-delay:.6s}
+.fpbg{position:absolute;color:var(--red);pointer-events:none}
+.hero-fp{left:-4vw;bottom:-6vh;width:min(46vw,520px);opacity:.1}
 #contact{position:relative}
 .scan{display:flex;gap:20px;align-items:center;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);padding:20px;border-radius:6px 22px 6px 22px;margin-bottom:16px}
 .fpbox{position:relative;width:96px;flex:none;color:var(--red);overflow:hidden}
@@ -97,13 +104,13 @@ dialog[open]{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
 dialog h3{font-size:38px;margin-bottom:10px}
 dialog p{color:var(--mute);margin-bottom:12px}
 dialog .btn{margin-top:18px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#hero"><i></i>ABARNIKA S.</a>
+  <a class="logo" href="#hero"><i></i>ABARNIKA.</a>
   <ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li></ul>
 </nav>
 
@@ -114,8 +121,8 @@ dialog .btn{margin-top:18px;background:none;color:inherit;font:inherit;font-weig
   <div class="hero-in">
     <p class="tag mono">&gt; whoami<b>_</b></p>
     <h1>ABARNIKA<span>SENTHILKUMAR</span></h1>
-    <p class="sub">Aspiring Cloud Security Engineer</p>
-    <p class="lead">First-year B.E. CSE (Cybersecurity) student at MCET, Pollachi. Passionate about cloud technologies, network security, and building practical defensive systems.</p>
+    <p class="sub">Cyber Security Portfolio</p>
+    <p class="lead">First-year B.E. CSE (Cybersecurity) student at MCET and an aspiring Cloud Security Engineer, building practical security skills one step at a time.</p>
     <div class="btns">
       <a class="btn fill" href="#projects">View my work</a>
       <a class="btn" href="#contact">Get in touch</a>
@@ -129,33 +136,17 @@ dialog .btn{margin-top:18px;background:none;color:inherit;font:inherit;font-weig
   <h2>About me</h2>
   <div class="about">
     <div>
-      <p>Hi, I'm <strong>Abarnika Senthilkumar</strong>, a B.E. Computer Science and Engineering student specialising in Cybersecurity at <strong>Dr. Mahalingam College of Engineering and Technology (MCET)</strong>, Pollachi. I am an aspiring <strong>Cloud Security Engineer</strong> passionate about cloud technologies, network security, and building defensive security solutions.</p>
-      <p style="margin-top:14px">Alongside academics, I serve as the <strong>Media Coordinator for Ignite Association</strong> at MCET, combining technical curiosity with public stage speaking, content creation, and continuous practice on TryHackMe and LeetCode.</p>
-      <div class="chips" style="margin-top:16px">
-        <span>Cloud Security</span>
-        <span>Network Security</span>
-        <span>Ethical Hacking</span>
-        <span>AI in Cybersecurity</span>
-        <span>Public Speaking</span>
-        <span>Tamil &bull; English &bull; Japanese (N5 Prep)</span>
-      </div>
+      <p>Hi, I'm Abarnika Senthilkumar, a first-year B.E. Computer Science and Engineering (Cybersecurity) student at Dr. Mahalingam College of Engineering and Technology (MCET), Pollachi, Tamil Nadu. I'm an aspiring Cloud Security Engineer, passionate about cybersecurity, cloud technologies and network security.</p>
+      <p style="margin-top:14px">I'm building a strong foundation in networking, operating systems, programming and cybersecurity fundamentals. My goal is to develop practical security skills, gain real-world industry experience and grow into a skilled Cloud Security Engineer.</p>
+      <p style="margin-top:14px">I'm also the Media Coordinator of the Ignite Association at MCET, and I'm comfortable speaking on stage and presenting technical ideas to different audiences.</p>
     </div>
-    <div>
-      <div class="scan" role="img" aria-label="Fingerprint scan, access granted">
-        <div class="fpbox" data-fp></div>
-        <div class="mono scantxt">
-          <span>&gt; scanning fingerprint...</span>
-          <strong>ACCESS GRANTED</strong>
-          <span>user: ABARNIKA SENTHILKUMAR</span>
-        </div>
-      </div>
-      <div class="stats">
-        <div><b>1st</b><small>Year, B.E. CSE (Cyber)</small></div>
-        <div><b>04</b><small>Projects built</small></div>
-        <div><b>03</b><small>Certifications completed</small></div>
-        <div><b>01</b><small>AI paper presented</small></div>
-      </div>
-    </div>
+    <div><div class="scan" role="img" aria-label="Fingerprint scan, access granted"><div class="fpbox" data-fp></div><div class="mono scantxt"><span>&gt; scanning fingerprint...</span><strong>ACCESS GRANTED</strong><span>user: Abarnika Senthilkumar</span></div></div>
+    <div class="stats">
+      <div><b>1st</b><small>Year, B.E. CSE</small></div>
+      <div><b>4</b><small>Projects built</small></div>
+      <div><b>3</b><small>Certifications completed</small></div>
+      <div><b>3</b><small>Languages (1 learning)</small></div>
+    </div></div>
   </div>
 </section>
 
@@ -163,62 +154,29 @@ dialog .btn{margin-top:18px;background:none;color:inherit;font:inherit;font-weig
   <p class="k mono">/skills</p>
   <h2>What I'm learning</h2>
   <div class="grid">
-    <div class="card"><h3>Security &amp; Core CS</h3>
-      <div class="bar"><div><span>Networking fundamentals</span><span>70%</span></div><i style="--w:70%"></i></div>
-      <div class="bar"><div><span>Cybersecurity basics</span><span>70%</span></div><i style="--w:70%"></i></div>
-      <div class="bar"><div><span>Operating systems</span><span>60%</span></div><i style="--w:60%"></i></div>
-      <div class="bar"><div><span>Cloud security basics</span><span>50%</span></div><i style="--w:50%"></i></div>
-    </div>
-    <div class="card"><h3>Programming</h3>
-      <div class="bar"><div><span>C (LeetCode practice)</span><span>75%</span></div><i style="--w:75%"></i></div>
-      <div class="bar"><div><span>C++</span><span>65%</span></div><i style="--w:65%"></i></div>
-      <div class="bar"><div><span>Python (Learning)</span><span>55%</span></div><i style="--w:55%"></i></div>
-      <div class="bar"><div><span>Bash scripting (Exploring)</span><span>35%</span></div><i style="--w:35%"></i></div>
-    </div>
-    <div class="card"><h3>Platforms &amp; Strengths</h3>
-      <p style="margin-bottom:14px">Hands-on security labs, algorithmic problem solving, and stage &amp; media leadership.</p>
-      <div class="chips">
-        <span>TryHackMe</span>
-        <span>Cisco NetAcad</span>
-        <span>LeetCode</span>
-        <span>MATLAB</span>
-        <span>Public Speaking</span>
-        <span>Team Leadership</span>
-        <span>Media Coordination</span>
-      </div>
-    </div>
+    <div class="card"><h3>Programming</h3><p>Languages I code in and the ones I'm growing into.</p>
+      <div class="chips"><span>C</span><span>C++</span><span>Python (learning)</span><span>Bash (planning)</span></div></div>
+    <div class="card"><h3>Technical knowledge</h3><p>The fundamentals I'm strengthening every day.</p>
+      <div class="chips"><span>Networking</span><span>Operating Systems</span><span>Cybersecurity basics</span><span>Cloud security basics</span><span>Problem solving</span></div></div>
+    <div class="card"><h3>Platforms &amp; tools</h3><p>Where I practise and learn hands-on.</p>
+      <div class="chips"><span>LeetCode (C)</span><span>TryHackMe</span><span>Cisco Networking Academy</span></div></div>
+    <div class="card"><h3>Certifications</h3><p>Completed so far.</p>
+      <div class="chips"><span>MATLAB Onramp</span><span>Intro to Cybersecurity (Cisco)</span><span>Introduction to Modern AI</span></div></div>
+    <div class="card"><h3>Communication &amp; leadership</h3><p>Confident public speaker who enjoys leading and creating.</p>
+      <div class="chips"><span>Stage speaking</span><span>Team collaboration</span><span>Leadership</span><span>Content creation</span><span>Event management</span><span>Creative thinking</span></div></div>
+    <div class="card"><h3>Languages</h3><p>Tamil and English fluent, Japanese in progress (aiming for JLPT N5).</p>
+      <div class="chips"><span>Tamil</span><span>English</span><span>Japanese (learning)</span></div></div>
   </div>
 </section>
 
 <section id="projects" class="rv">
   <p class="k mono">/projects</p>
-  <h2>Projects &amp; Research</h2>
+  <h2>Projects</h2>
   <div class="grid">
-    <div class="card proj" tabindex="0" role="button" data-more="Built a web application that analyzes profile indicators and behavioral patterns to detect fake or impersonated LinkedIn accounts, helping users verify professional authenticity.">
-      <h3>GhostRace</h3>
-      <p>LinkedIn Profile Authenticity Checker web application designed to identify whether a profile is genuine or potentially fake.</p>
-      <div class="chips"><span>Web App</span><span>OSINT</span><span>Security</span></div>
-    </div>
-    <div class="card proj" tabindex="0" role="button" data-more="Implemented cryptographic hashing mechanisms to generate baseline checksums and detect unauthorized file tampering or integrity violations.">
-      <h3>File Integrity Checker</h3>
-      <p>Cybersecurity-based tool designed to check file integrity and identify unauthorized modifications.</p>
-      <div class="chips"><span>Cryptography</span><span>Hashing</span><span>Defense</span></div>
-    </div>
-    <div class="card proj" tabindex="0" role="button" data-more="Focused on analyzing suspicious email headers, deceptive links, and social engineering triggers to flag potential phishing attacks.">
-      <h3>Email Spot</h3>
-      <p>Phishing detection mini project focused on identifying suspicious and potentially phishing-related emails.</p>
-      <div class="chips"><span>Phishing Detection</span><span>Email Security</span></div>
-    </div>
-    <div class="card proj" tabindex="0" role="button" data-more="Developed a structured platform bridging citizens and civic authorities to streamline reporting, tracking, and resolution of public grievances.">
-      <h3>CiviFix</h3>
-      <p>Public grievance management application connecting the public with authorities to report and address civic issues.</p>
-      <div class="chips"><span>Application</span><span>Civic Tech</span></div>
-    </div>
-    <div class="card proj" tabindex="0" role="button" data-more="Presented a technical paper exploring how Artificial Intelligence models can detect anomalous patterns and potentially illegal activities within cryptographic systems.">
-      <h3>CryptoShield (Paper)</h3>
-      <p>Technical paper presentation on an AI-based tool for identifying illegal activities in cryptography.</p>
-      <div class="chips"><span>AI in Security</span><span>Cryptography</span><span>Research</span></div>
-    </div>
+    <div class="card proj" tabindex="0" role="button" data-more="Built to help people check a LinkedIn profile before trusting it, as a step against fake accounts and online impersonation."><h3>GhostRace</h3><p>A web application that identifies whether a LinkedIn profile is genuine or potentially fake.</p><div class="chips"><span>Web App</span><span>Profile Authenticity</span></div></div>
+    <div class="card proj" tabindex="0" role="button" data-more="Focuses on the integrity side of security: noticing when a file has changed so unauthorized modifications don't go unseen."><h3>File Integrity Checker</h3><p>A cybersecurity project that checks file integrity and identifies unauthorized modifications.</p><div class="chips"><span>Cybersecurity</span><span>Integrity</span></div></div>
+    <div class="card proj" tabindex="0" role="button" data-more="A mini project on spotting the warning signs of phishing in emails, one of the most common ways attackers reach people."><h3>Email Spot</h3><p>A phishing detection mini project focused on identifying suspicious and potentially phishing-related emails.</p><div class="chips"><span>Phishing</span><span>Detection</span></div></div>
+    <div class="card proj" tabindex="0" role="button" data-more="Designed to bridge the gap between citizens and authorities so social and civic issues get reported and addressed."><h3>CiviFix</h3><p>A public grievance management application that connects the public with authorities to report civic issues.</p><div class="chips"><span>Application</span><span>Civic Tech</span></div></div>
   </div>
 </section>
 
@@ -226,51 +184,46 @@ dialog .btn{margin-top:18px;background:none;color:inherit;font:inherit;font-weig
   <p class="k mono">/journey</p>
   <h2>My journey</h2>
   <div class="tl">
-    <div><small class="mono">2026 &ndash; Present | Leadership</small><h3>Media Coordinator &ndash; Ignite Association, MCET</h3><p>Managing the association's LinkedIn page, creating social media content, handling event publicity, and driving online engagement.</p></div>
-    <div><small class="mono">2026 &ndash; Present | Undergraduate</small><h3>B.E. CSE, Cybersecurity &ndash; MCET, Pollachi</h3><p>Started my degree at Dr. Mahalingam College of Engineering and Technology, practising TryHackMe security paths and LeetCode C problems.</p></div>
-    <div><small class="mono">Completed</small><h3>Cisco NetAcad, Modern AI &amp; MATLAB Certifications</h3><p>Completed Introduction to Cybersecurity (Cisco Networking Academy), Introduction to Modern AI, and MATLAB Onramp.</p></div>
-    <div><small class="mono">Schooling</small><h3>Annai Abirami Matriculation Higher Secondary School</h3><p>Completed 12th Standard with 82% and 10th Standard with 92%.</p></div>
+    <div><small class="mono">2026 - Present</small><h3>B.E. CSE (Cybersecurity), MCET</h3><p>First year at Dr. Mahalingam College of Engineering and Technology, Pollachi. Practising C on LeetCode, learning Python and exploring TryHackMe, Cisco Networking Academy and cloud security concepts.</p></div>
+    <div><small class="mono">Leadership</small><h3>Media Coordinator, Ignite Association</h3><p>Managing the association's LinkedIn page, creating social media content, handling media activities and promotions, and supporting event publicity and digital communication.</p></div>
+    <div><small class="mono">Paper presentation</small><h3>CryptoShield</h3><p>An AI-based tool for identifying illegal activities in cryptography. I presented this and explored how AI can help detect potentially illegal activity.</p></div>
+    <div><small class="mono">Higher secondary</small><h3>12th Standard, 82%</h3><p>Annai Abirami Matriculation Higher Secondary School.</p></div>
+    <div><small class="mono">Secondary</small><h3>10th Standard, 92%</h3><p>Annai Abirami Matriculation Higher Secondary School.</p></div>
+    <div><small class="mono">Interests</small><h3>Where I'm heading</h3><p>Cloud Security, Cloud Computing Platforms, Network Security, Ethical Hacking, Cybersecurity Research, Security Engineering and AI in Cybersecurity.</p></div>
   </div>
 </section>
 
 <section id="contact" class="rv">
   <p class="k mono">/contact</p>
   <h2>Let's talk</h2>
-  <p style="color:var(--mute)">Open to internships, hackathons, technical collaborations, and learning opportunities.</p>
+  <p style="color:var(--mute)">Open to internships, hackathons, technical collaborations, project opportunities and learning opportunities.</p>
   <form action="mailto:abarnika3@gmail.com" method="post" enctype="text/plain">
     <input name="name" placeholder="Your name" aria-label="Your name" required>
     <input type="email" name="email" placeholder="Your email" aria-label="Your email" required>
     <textarea name="message" rows="4" placeholder="Your message" aria-label="Your message" required></textarea>
     <button class="btn fill" style="cursor:pointer;color:inherit;font:inherit;font-weight:600" type="submit">Send message</button>
   </form>
-  <div class="links">
-    <a href="mailto:abarnika3@gmail.com">abarnika3@gmail.com</a>
-    <a href="https://www.linkedin.com/in/abarnika-senthilkumar-835853427" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/abarnika3" target="_blank" rel="noopener">GitHub</a>
-  </div>
+  <div class="links"><a href="mailto:abarnika3@gmail.com">abarnika3@gmail.com</a><a href="https://linkedin.com/in/abarnika-senthilkumar-835853427" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/abarnika3" target="_blank" rel="noopener">GitHub</a><a href="https://leetcode.com/u/abarnika" target="_blank" rel="noopener">LeetCode</a></div>
 </section>
 
-<footer>&copy; 2026 Abarnika Senthilkumar. Built with curiosity and security in mind.<span class="hash">sha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</span></footer>
+<footer>&copy; 2026 Abarnika Senthilkumar. Built with curiosity and a lot of coffee.<span class="hash">sha256: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</span></footer>
 
 <dialog id="m"><div><h3 id="mt"></h3><p id="md"></p><p id="mm" style="color:var(--text)"></p><div class="chips" id="mc"></div><button class="btn" id="mx">Close</button></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// fingerprint SVG
+// scroll reveal (+ skill bars)
 function fp(){let d='';for(let r=6,i=0;r<=72;r+=5,i++){const a=i*1.3,b=a+4.6+(i%4)*.35,rx=r*.8;d+=`M${80+rx*Math.cos(a)} ${84+r*Math.sin(a)}A${rx} ${r} 0 1 1 ${80+rx*Math.cos(b)} ${84+r*Math.sin(b)}`}
   return `<svg viewBox="0 0 160 168" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`}
 document.querySelectorAll('[data-fp]').forEach(e=>e.innerHTML=fp());
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const scr=el=>{const f=el.textContent,L='01ABCDEF';let n=0;const id=setInterval(()=>{el.textContent=[...f].map((c,i)=>c===' '||i<n?c:L[Math.floor(Math.random()*L.length)]).join('');n+=.6;if(n>=f.length){el.textContent=f;clearInterval(id)}},35)};
 const cnt=b=>{const m=b.textContent.match(/^(\d+)(\D*)$/);if(!m||m[2]==='st')return;const to=+m[1];let v=0;const id=setInterval(()=>{v=Math.min(to,v+Math.max(1,Math.ceil(to/18)));b.textContent=String(v).padStart(2,'0')+m[2];if(v>=to)clearInterval(id)},45)};
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;const h=x.target.querySelector('h2');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');const h=x.target.querySelector('h2');
   if(h&&!h.dataset.d&&!calm){h.dataset.d=1;scr(h);if(x.target.id==='about')x.target.querySelectorAll('.stats b').forEach(cnt)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
 // binary / hex strip
 (function(){const r=n=>[...Array(n)].map(()=>Math.random()<.5?0:1).join('');const hx=()=>'0x'+Math.floor(Math.random()*65535).toString(16).toUpperCase().padStart(4,'0');
   let t='';for(let i=0;i<26;i++)t+=(i%6===5?'ENCRYPTED':i%3?r(8):hx())+'\u00a0\u00a0\u00a0\u00a0';
   document.getElementById('strip').innerHTML='<div><span>'+t+'</span><span>'+t+'</span></div>'})();
-
 // digital rain
 (function(){const c=document.getElementById('rain'),g=c.getContext('2d'),fs=16,ch='0101010101ABCDEF';let d=[];
   function fit(){c.width=c.clientWidth;c.height=c.clientHeight;d=Array.from({length:Math.floor(c.width/fs)},()=>Math.random()*-40)}
@@ -279,8 +232,8 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     g.globalCompositeOperation='source-over';g.fillStyle='#c8203f';g.font=fs+'px JetBrains Mono, monospace';
     d.forEach((y,i)=>{g.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,y*fs);if(y*fs>c.height&&Math.random()>.975)d[i]=0;d[i]+=1})}
   if(!calm){setInterval(draw,70)}else{for(let i=0;i<30;i++)draw()}})();
-
-// project modal
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.grid,.stats,.tl').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('pop');c.style.animationDelay=i*.14+'s'}));
 const dlg=document.getElementById('m');
 document.querySelectorAll('.proj').forEach(c=>{
   const open=()=>{mt.textContent=c.querySelector('h3').textContent;md.textContent=c.querySelector('p').textContent;mm.textContent=c.dataset.more;mc.innerHTML=c.querySelector('.chips').innerHTML;dlg.showModal()};
@@ -288,14 +241,14 @@ document.querySelectorAll('.proj').forEach(c=>{
 });
 mx.onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 
-// 3D hero: shield + orbit ring with orbiting nodes + particles
+// 3D hero: padlock + orbit ring with orbiting nodes + particles
 (function(){
   const cv=document.getElementById('c3d');
   if(!window.THREE){return}
   const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
   r.setPixelRatio(Math.min(devicePixelRatio,2));
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=9;
-  const RED=0xc8203f,GLOW=0xff3b5c;
+  const RED=0xc8203f,GLOW=0xff3b5c,DEEP=0x6e1325;
   const lock=new THREE.Group();
   const sp=new THREE.Shape();
   sp.moveTo(0,1.5);sp.bezierCurveTo(.5,1.25,1,1.2,1.4,1.2);sp.lineTo(1.4,.2);
